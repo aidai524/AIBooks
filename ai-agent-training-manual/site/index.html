@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>从提示词到 AI Agent：入门培训手册</title>
+    <meta name="description" content="一本关于 AI Agent、提示工程、上下文、Skills、MCP、例程和多 Agent 编排的入门培训手册。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23241f1a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' font-family='Georgia' font-weight='700' fill='%23fffaf0'%3EA%3C/text%3E%3Cpath d='M0 56h64v8H0z' fill='%23b34d2f'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <p class="brand-kicker">TRAINING MANUAL</p>
+            <h1>从提示词到 AI Agent</h1>
+          </div>
+        </div>
+
+        <label class="search-box">
+          <span>搜索章节</span>
+          <input id="searchInput" type="search" placeholder="例如：MCP / 上下文 / 例程" />
+        </label>
+
+        <nav class="toc" id="toc" aria-label="章节目录"></nav>
+      </aside>
+
+      <main class="reader">
+        <header class="topbar">
+          <button class="icon-button mobile-only" id="menuButton" aria-label="打开目录">☰</button>
+          <div class="chapter-signal">
+            <span id="chapterPart">基础观念</span>
+            <strong id="chapterCount">01 / 26</strong>
+          </div>
+          <div class="reader-tools" aria-label="阅读设置">
+            <button class="tool-button" id="decreaseFont" title="减小字号">A-</button>
+            <button class="tool-button" id="increaseFont" title="增大字号">A+</button>
+            <button class="tool-button" id="themeToggle" title="切换主题">◐</button>
+          </div>
+        </header>
+
+        <section class="hero-panel" id="heroPanel">
+          <div class="hero-copy">
+            <p class="eyebrow">A practical field guide for agentic work</p>
+            <h2>把碎片化 AI 技巧，变成一套可训练、可复用、可落地的工作系统。</h2>
+            <p>
+              这本手册从提示词、上下文和 Agent 工作流出发，逐步进入记忆、Skills、MCP、例程、Hooks 和多 Agent 编排。
+            </p>
+          </div>
+          <div class="hero-stats" aria-label="手册统计">
+            <div><strong>21</strong><span>正式章节</span></div>
+            <div><strong>5</strong><span>实战项目</span></div>
+            <div><strong>3</strong><span>培训附录</span></div>
+          </div>
+        </section>
+
+        <article class="article-card">
+          <div class="article-meta">
+            <span id="chapterEyebrow">导言</span>
+            <span id="readingTime">阅读约 5 分钟</span>
+          </div>
+          <div class="article-content" id="content"></div>
+        </article>
+
+        <footer class="chapter-nav">
+          <button id="prevChapter">上一章</button>
+          <button id="nextChapter">下一章</button>
+        </footer>
+      </main>
+
+      <aside class="outline">
+        <div class="outline-card">
+          <p>本章小节</p>
+          <div id="outlineList"></div>
+        </div>
+        <div class="note-card">
+          <p>阅读建议</p>
+          <strong>先读前三章，再进入实操。</strong>
+          <span>每章练习都可以直接复制到你的 Agent 会话里。</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <script src="./assets/book-data.js"></script>
+    <script src="./assets/app.js"></script>
+  </body>
+</html>
