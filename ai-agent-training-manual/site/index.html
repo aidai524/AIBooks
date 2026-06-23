@@ -6,6 +6,12 @@
     <title>从提示词到 AI Agent：入门培训手册</title>
     <meta name="description" content="一本关于 AI Agent、提示工程、上下文、Skills、MCP、例程和多 Agent 编排的入门培训手册。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23241f1a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' font-family='Georgia' font-weight='700' fill='%23fffaf0'%3EA%3C/text%3E%3Cpath d='M0 56h64v8H0z' fill='%23b34d2f'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./assets/styles.css" />
   </head>
   <body>
@@ -16,7 +22,7 @@
           <div class="brand-mark">A</div>
           <div>
             <p class="brand-kicker">TRAINING MANUAL</p>
-            <h1>从提示词到 AI Agent</h1>
+            <h1>从提示词<br />到 AI Agent</h1>
           </div>
         </div>
 
@@ -26,6 +32,11 @@
         </label>
 
         <nav class="toc" id="toc" aria-label="章节目录"></nav>
+
+        <div class="sidebar-foot">
+          <span class="reading-dot"></span>
+          <span id="globalProgress">已读 0%</span>
+        </div>
       </aside>
 
       <main class="reader">
@@ -36,18 +47,20 @@
             <strong id="chapterCount">01 / 26</strong>
           </div>
           <div class="reader-tools" aria-label="阅读设置">
-            <button class="tool-button" id="decreaseFont" title="减小字号">A-</button>
+            <button class="tool-button" id="decreaseFont" title="减小字号">A−</button>
             <button class="tool-button" id="increaseFont" title="增大字号">A+</button>
             <button class="tool-button" id="themeToggle" title="切换主题">◐</button>
           </div>
         </header>
 
         <section class="hero-panel" id="heroPanel">
+          <div class="hero-aurora" aria-hidden="true"></div>
           <div class="hero-copy">
             <p class="eyebrow">A practical field guide for agentic work</p>
-            <h2>把碎片化 AI 技巧，变成一套可训练、可复用、可落地的工作系统。</h2>
+            <h2>把碎片化的 AI 技巧，<br />炼成一套可训练、可复用、可落地的工作系统。</h2>
             <p>
-              这本手册从提示词、上下文和 Agent 工作流出发，逐步进入记忆、Skills、MCP、例程、Hooks 和多 Agent 编排。
+              这本手册从提示词、上下文与 Agent 工作流出发，逐步深入记忆、Skills、MCP、例程、Hooks
+              与多 Agent 编排——每一章都配有可直接复制到会话里的练习。
             </p>
           </div>
           <div class="hero-stats" aria-label="手册统计">
@@ -58,32 +71,43 @@
         </section>
 
         <article class="article-card">
-          <div class="article-meta">
-            <span id="chapterEyebrow">导言</span>
-            <span id="readingTime">阅读约 5 分钟</span>
+          <div class="article-masthead" id="masthead">
+            <span class="masthead-part" id="chapterEyebrow">导言</span>
+            <span class="masthead-rule" aria-hidden="true"></span>
+            <span class="masthead-time" id="readingTime">阅读约 5 分钟</span>
           </div>
           <div class="article-content" id="content"></div>
+          <div class="article-end" aria-hidden="true">
+            <span>✦</span>
+          </div>
         </article>
 
         <footer class="chapter-nav">
-          <button id="prevChapter">上一章</button>
-          <button id="nextChapter">下一章</button>
+          <button id="prevChapter" class="nav-btn">
+            <span class="nav-dir">← 上一章</span>
+            <strong id="prevTitle"></strong>
+          </button>
+          <button id="nextChapter" class="nav-btn nav-btn--next">
+            <span class="nav-dir">下一章 →</span>
+            <strong id="nextTitle"></strong>
+          </button>
         </footer>
       </main>
 
       <aside class="outline">
         <div class="outline-card">
-          <p>本章小节</p>
+          <p>本章脉络</p>
           <div id="outlineList"></div>
         </div>
         <div class="note-card">
           <p>阅读建议</p>
           <strong>先读前三章，再进入实操。</strong>
-          <span>每章练习都可以直接复制到你的 Agent 会话里。</span>
+          <span>每章练习都可以直接复制到你的 Agent 会话里运行。</span>
         </div>
       </aside>
     </div>
 
+    <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
     <div class="scrim" id="scrim"></div>
     <script src="./assets/book-data.js"></script>
     <script src="./assets/app.js"></script>
